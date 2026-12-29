@@ -2,6 +2,7 @@
 layout: page
 title: 关于
 subtitle: 关于这个博客和它的作者
+page-class: about-page
 ---
 
 你好，我是**汁汁**。欢迎来到我的博客！

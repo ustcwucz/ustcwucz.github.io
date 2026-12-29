@@ -4,40 +4,34 @@
   slug: advanced-mathematics
   tag: 高等数学
   group: 考研数学
-  accent: blue
   description: 函数、极限、一元与多元微积分、微分方程与级数。
 
 - name: 线性代数
   slug: linear-algebra
   tag: 线性代数
   group: 考研数学
-  accent: indigo
   description: 行列式、矩阵、向量、线性方程组、特征值与二次型。
 
 - name: 概率统计
   slug: probability-statistics
   tag: 概率统计
   group: 考研数学
-  accent: teal
   description: 随机事件、随机变量、数字特征、大数定律与统计初步。
 
 - name: MCS-51单片机
   slug: mcu-embedded
   tag: 单片机
   group: 嵌入式
-  accent: amber
   description: MCS-51 单片机原理与嵌入式学习笔记。
 
 - name: 编程与自动化
   slug: programming-automation
   tag: 计算机
   group: 计算机
-  accent: violet
   description: Python、自动化与实践项目记录。
 
 - name: 物理
   slug: physics
   tag: 物理
   group: 物理
-  accent: rose
   description: 力学专题与物理测试题解析。

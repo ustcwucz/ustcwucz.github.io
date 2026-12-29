@@ -2,20 +2,20 @@
   "use strict";
 
   var TYPE_INFO = {
-    note: { title: "Note", icon: "pencil" },
-    tip: { title: "Tip", icon: "flame" },
-    warning: { title: "Warning", icon: "triangle" },
-    important: { title: "Important", icon: "circle-alert" },
-    info: { title: "Info", icon: "info" },
-    todo: { title: "Todo", icon: "check" },
-    success: { title: "Success", icon: "check" },
-    question: { title: "Question", icon: "help" },
-    danger: { title: "Danger", icon: "x" },
-    failure: { title: "Failure", icon: "x" },
-    bug: { title: "Bug", icon: "circle-alert" },
-    example: { title: "Example", icon: "info" },
-    quote: { title: "Quote", icon: "quote" },
-    cite: { title: "Cite", icon: "quote" }
+    note: { title: "说明", icon: "pencil" },
+    tip: { title: "提示", icon: "flame" },
+    warning: { title: "注意", icon: "triangle" },
+    important: { title: "重要", icon: "circle-alert" },
+    info: { title: "信息", icon: "info" },
+    todo: { title: "待办", icon: "check" },
+    success: { title: "完成", icon: "check" },
+    question: { title: "思考", icon: "help" },
+    danger: { title: "危险", icon: "x" },
+    failure: { title: "失败", icon: "x" },
+    bug: { title: "问题", icon: "circle-alert" },
+    example: { title: "示例", icon: "info" },
+    quote: { title: "引用", icon: "quote" },
+    cite: { title: "出处", icon: "quote" }
   };
 
   var ICONS = {
@@ -38,6 +38,10 @@
     quote:
       "<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z'/><path d='M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z'/></svg>"
   };
+
+  function cleanHeading(text) {
+    return (text || "").replace(/\s+/g, " ").trim().replace(/[：:]\s*$/, "").trim();
+  }
 
   function enhanceCallouts() {
     var blockquotes = document.querySelectorAll(".blog-post blockquote");
@@ -64,6 +68,17 @@
         icon: "info"
       };
       var customTitle = (match[3] || "").trim();
+      var next = first.nextElementSibling;
+      var headingTitle = "";
+
+      // Obsidian custom callout titles like "> [!NOTE]" followed by "###### 说明："
+      if (next && /^H[1-6]$/.test(next.tagName)) {
+        var candidate = cleanHeading(next.textContent);
+        if (candidate && candidate.length <= 40) {
+          headingTitle = candidate;
+          blockquote.removeChild(next);
+        }
+      }
 
       var title = document.createElement("div");
       title.className = "callout-title";
@@ -75,7 +90,7 @@
 
       var label = document.createElement("span");
       label.className = "callout-title-text";
-      label.textContent = customTitle || info.title;
+      label.textContent = customTitle || headingTitle || info.title;
 
       title.appendChild(icon);
       title.appendChild(label);

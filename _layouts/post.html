@@ -4,99 +4,74 @@ layout: base
 
 {% include header.html type="post" %}
 
-<main class="{% if page.full-width %} container-fluid {% else %} container-md note-page-main {% endif %}">
-  <div class="row">
-    <div class="{% if page.full-width %} col {% else %} col-12 note-page-col {% endif %}">
-      <div class="note-page-layout" id="note-page-layout">
-        {% unless page.full-width %}
-        <aside class="post-toc" id="post-toc" aria-label="章节大纲" hidden>
-          <button class="post-toc-toggle" id="post-toc-toggle" type="button" aria-expanded="false" aria-controls="post-toc-nav">
-            <span class="post-toc-eyebrow">ON THIS PAGE</span>
-            <span class="post-toc-title">章节大纲</span>
-          </button>
-          <nav class="post-toc-nav" id="post-toc-nav" aria-label="本页章节">
-            <ol class="post-toc-list" id="post-toc-list"></ol>
-          </nav>
-        </aside>
-        {% endunless %}
+<main class="page-main post-main" id="main-content">
+  <div class="paper-container">
+    <div class="note-page-layout" id="note-page-layout">
+      <aside class="post-toc" id="post-toc" aria-label="页面大纲" hidden>
+        <p class="post-toc-label">大纲</p>
+        <button class="post-toc-toggle" id="post-toc-toggle" type="button" aria-expanded="false" aria-controls="post-toc-nav">
+          <span class="post-toc-title">大纲</span>
+          <span class="post-toc-toggle-mark" aria-hidden="true"></span>
+        </button>
+        <nav class="post-toc-nav" id="post-toc-nav" aria-label="本页大纲">
+          <ol class="post-toc-list" id="post-toc-list"></ol>
+        </nav>
+      </aside>
 
-        <div class="note-page-article">
-      {% if page.gh-repo %}
-        {% assign gh_split =  page.gh-repo | split:'/'  %}
-        {% assign gh_user =  gh_split[0]  %}
-        {% assign gh_repo =  gh_split[1]  %}
+      <div class="note-page-article">
+        <article class="blog-post">
+          {{ content }}
+        </article>
 
-        <div id="header-gh-btns">
-          {% if page.gh-badge.size > 0 %}
-            {% for badge in page.gh-badge %}
-              {% case badge %}
-                {% when 'star'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'watch'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'fork'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'follow'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" frameborder="0" scrolling="0" width="220px" height="20px"></iframe>
-              {% endcase %}
-            {% endfor %}
+        {% if page.tags.size > 0 %}
+          <div class="post-tags">
+            <span class="post-tags-label">标签</span>
+            <span class="post-tags-list">
+              {% for tag in page.tags %}
+                <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
+              {% endfor %}
+            </span>
+          </div>
+        {% endif %}
+
+        {% if page.subtitle and page.subtitle != "" %}
+          {% assign series_posts = site.posts | where: "subtitle", page.subtitle | sort: "order" %}
+          {% assign series_prev = false %}
+          {% assign series_next = false %}
+          {% for sp in series_posts %}
+            {% if sp.url == page.url %}
+              {% if forloop.index0 > 0 %}
+                {% assign prev_idx = forloop.index0 | minus: 1 %}
+                {% assign series_prev = series_posts[prev_idx] %}
+              {% endif %}
+              {% if forloop.index < series_posts.size %}
+                {% assign series_next = series_posts[forloop.index] %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if series_prev or series_next %}
+            <nav class="series-nav" aria-label="同一系列的其他章节">
+              {% if series_prev %}
+                <a class="series-link series-prev" href="{{ series_prev.url | relative_url }}">
+                  <span class="series-label"><span aria-hidden="true">←</span> 上一章</span>
+                  <span class="series-title">{{ series_prev.title | strip_html }}</span>
+                </a>
+              {% else %}
+                <span class="series-spacer" aria-hidden="true"></span>
+              {% endif %}
+              {% if series_next %}
+                <a class="series-link series-next" href="{{ series_next.url | relative_url }}">
+                  <span class="series-label">下一章 <span aria-hidden="true">→</span></span>
+                  <span class="series-title">{{ series_next.title | strip_html }}</span>
+                </a>
+              {% endif %}
+            </nav>
           {% endif %}
-        </div>
-      {% endif %}
-
-      {% if page.before-content %}
-        <div class="before-content">
-          {% for file in page.before-content %}
-            {% include {{ file }} %}
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      <div class="blog-post">
-        {{ content }}
-      </div>
-
-      {% if page.tags.size > 0 %}
-        <div class="blog-tags">
-          <span>Tags:</span>
-          {% for tag in page.tags %}
-            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      {% if page.after-content %}
-        <div class="after-content">
-          {% for file in page.after-content %}
-            {% include {{ file }} %}
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      {% if page.social-share %}
-        {% include social-share.html %}
-      {% endif %}
-
-      <ul class="pagination blog-pager">
-        {% if page.previous.url %}
-        <li class="page-item previous">
-          <a class="page-link" href="{{ page.previous.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title | strip_html | xml_escape}}">
-            <i class="fas fa-arrow-left" alt="Previous Post"></i>
-            <span class="d-none d-sm-inline-block">Previous Post</span>
-          </a>
-        </li>
         {% endif %}
-        {% if page.next.url %}
-        <li class="page-item next">
-          <a class="page-link" href="{{ page.next.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title | strip_html | xml_escape}}">
-            <span class="d-none d-sm-inline-block">Next Post</span>
-            <i class="fas fa-arrow-right" alt="Next Post"></i>
-          </a>
-        </li>
-        {% endif %}
-      </ul>
-      {% include comments.html %}
-        </div>
+
+        <p class="post-back"><a href="{{ '/notes' | relative_url }}"><span aria-hidden="true">←</span> 返回全部笔记</a></p>
+
+        {% include comments.html %}
       </div>
     </div>
   </div>

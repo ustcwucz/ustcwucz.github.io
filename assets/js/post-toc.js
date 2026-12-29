@@ -11,6 +11,9 @@
     eta: "η",
     theta: "θ",
     Theta: "Θ",
+    prime: "′",
+    quad: " ",
+    qquad: " ",
     lambda: "λ",
     Lambda: "Λ",
     mu: "μ",
@@ -23,7 +26,47 @@
     omega: "ω",
     Omega: "Ω",
     chi: "χ",
-    Delta: "Δ"
+    Delta: "Δ",
+    to: "→",
+    rightarrow: "→",
+    leftarrow: "←",
+    Rightarrow: "⇒",
+    times: "×",
+    cdot: "·",
+    pm: "±",
+    mp: "∓",
+    le: "≤",
+    leq: "≤",
+    ge: "≥",
+    geq: "≥",
+    ne: "≠",
+    neq: "≠",
+    approx: "≈",
+    equiv: "≡",
+    in: "∈",
+    notin: "∉",
+    subset: "⊂",
+    subseteq: "⊆",
+    cup: "∪",
+    cap: "∩",
+    forall: "∀",
+    exists: "∃",
+    partial: "∂",
+    nabla: "∇",
+    sum: "∑",
+    prod: "∏",
+    int: "∫",
+    infty: "∞",
+    lim: "lim",
+    sin: "sin",
+    cos: "cos",
+    tan: "tan",
+    log: "log",
+    ln: "ln",
+    exp: "exp",
+    det: "det",
+    max: "max",
+    min: "min"
   };
 
   function formatTex(tex) {
@@ -70,6 +113,63 @@
         .replace(/[^\w\u4e00-\u9fff-]+/g, "-")
         .replace(/^-+|-+$/g, "") || "section"
     );
+  }
+
+  /* 只给真正超出正文宽度的公式加横向滚动容器，
+     普通行内公式保持原生排版，不出现多余滚动条 */
+  function fitMathFormulas() {
+    var article = document.querySelector(".blog-post");
+    if (!article) {
+      return;
+    }
+    var containers = article.querySelectorAll("mjx-container");
+    if (!containers.length) {
+      return;
+    }
+    for (var i = 0; i < containers.length; i++) {
+      var el = containers[i];
+      el.classList.remove("mjx-overflow");
+      /* 按公式所在的块级容器计算可用宽度：列表、提示块和表格单元格
+         都有内边距，不能统一按正文宽度判断 */
+      var parent = el.parentElement;
+      while (parent && parent !== article) {
+        var parentDisplay = window.getComputedStyle(parent).display;
+        if (parentDisplay !== "inline" && parentDisplay !== "contents") {
+          break;
+        }
+        parent = parent.parentElement;
+      }
+      if (!parent) {
+        parent = article;
+      }
+      var parentStyle = window.getComputedStyle(parent);
+      var padLeft = parseFloat(parentStyle.paddingLeft) || 0;
+      var padRight = parseFloat(parentStyle.paddingRight) || 0;
+      var available = parent.clientWidth - padLeft - padRight;
+      var parentRight = parent.getBoundingClientRect().right - padRight;
+      var math = el.querySelector("mjx-math");
+      var natural = math
+        ? math.getBoundingClientRect().width
+        : el.getBoundingClientRect().width;
+      var rect = el.getBoundingClientRect();
+      if (natural > available + 1 || rect.right > parentRight + 2) {
+        el.classList.add("mjx-overflow");
+      }
+    }
+  }
+
+  function fitMathWhenReady(attempt) {
+    var tries = attempt || 0;
+    if (document.querySelector(".blog-post mjx-container") && window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+      window.MathJax.startup.promise.then(fitMathFormulas).catch(function () { fitMathFormulas(); });
+      return;
+    }
+    if (!window.MathJax && tries >= 60) {
+      return;
+    }
+    if (tries < 100) {
+      window.setTimeout(function () { fitMathWhenReady(tries + 1); }, 150);
+    }
   }
 
   function initPostToc() {
@@ -189,6 +289,7 @@
     });
 
     var activeLink = null;
+    var activeParentItem = null;
     function setActive(entry) {
       if (activeLink === entry) {
         return;
@@ -197,10 +298,22 @@
         activeLink.link.classList.remove("is-active");
         activeLink.link.removeAttribute("aria-current");
       }
+      if (activeParentItem) {
+        activeParentItem.classList.remove("is-ancestor");
+        activeParentItem = null;
+      }
       activeLink = entry;
       if (entry) {
         entry.link.classList.add("is-active");
         entry.link.setAttribute("aria-current", "location");
+        var item = entry.link.parentElement;
+        if (item && item.classList.contains("level-3")) {
+          var parentItem = item.parentElement && item.parentElement.closest(".post-toc-item.level-2");
+          if (parentItem) {
+            parentItem.classList.add("is-ancestor");
+            activeParentItem = parentItem;
+          }
+        }
       }
     }
 
@@ -233,6 +346,7 @@
     window.addEventListener("scroll", requestActiveUpdate, { passive: true });
     window.addEventListener("resize", function () {
       handleViewportResize();
+      fitMathFormulas();
       requestActiveUpdate();
     });
     window.addEventListener("load", requestActiveUpdate);
@@ -265,11 +379,15 @@
         setActive(entry);
       });
     });
+
   }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initPostToc);
   } else {
     initPostToc();
+  }
+  if (document.getElementById("MathJax-script")) {
+    fitMathWhenReady(0);
   }
 })();

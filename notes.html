@@ -13,64 +13,59 @@ subtitle: 按学科整理的全部学习笔记
   {% endif %}
 {% endfor %}
 
-<section class="catalog-hero" aria-label="笔记目录概览">
-  <p class="catalog-hero-eyebrow">Notes Directory</p>
-  <h2>所有笔记，一目了然</h2>
-  <p class="catalog-hero-lead">这里按学科整理了我的全部学习笔记。点击学科标签可以快速跳转，点击文章标题即可开始阅读。</p>
-  <div class="catalog-hero-stats">
-    <span><strong>{{ total_notes }}</strong> 篇笔记</span>
-    <span class="catalog-hero-sep" aria-hidden="true"></span>
-    <span><strong>{{ subject_count }}</strong> 个学科</span>
+<div class="catalog-wrap">
+  <section class="catalog-intro" aria-label="笔记目录概览">
+    <p class="catalog-lead">这里按学科整理了我的全部学习笔记。点击学科可以快速跳转，点击文章标题即可开始阅读。</p>
+    <p class="catalog-stats"><span>{{ total_notes }} 篇笔记</span><span class="catalog-stats-sep" aria-hidden="true">/</span><span>{{ subject_count }} 个学科</span></p>
+  </section>
+
+  <nav class="catalog-chips" aria-label="按学科快速跳转">
+    {% for subject in site.data.note_subjects %}
+      {% assign subject_posts = site.tags[subject.tag] %}
+      {% if subject_posts.size > 0 %}
+        <a class="catalog-chip" href="#{{ subject.slug }}">
+          <span class="catalog-chip-name">{{ subject.name }}</span>
+          <span class="catalog-chip-count">{{ subject_posts.size }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  <div class="catalog-sections">
+    {% for subject in site.data.note_subjects %}
+      {% assign subject_posts = site.tags[subject.tag] %}
+      {% if subject_posts.size > 0 %}
+        {% assign sorted_posts = subject_posts | sort: "order" %}
+        <section class="catalog-section" id="{{ subject.slug }}" aria-labelledby="{{ subject.slug }}-title">
+          <header class="catalog-section-header">
+            <div>
+              <p class="catalog-kicker">{{ subject.group }}</p>
+              <h2 id="{{ subject.slug }}-title">{{ subject.name }}</h2>
+            </div>
+            <span class="catalog-count">{{ subject_posts.size }} 篇</span>
+          </header>
+          {% if subject.description %}
+            <p class="catalog-desc">{{ subject.description }}</p>
+          {% endif %}
+          <ol class="catalog-list" role="list">
+            {% for post in sorted_posts %}
+              <li class="catalog-item">
+                <a class="catalog-link" href="{{ post.url | relative_url }}">
+                  <span class="catalog-number" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                  <span class="catalog-note-main">
+                    <span class="catalog-note-title">{{ post.title | strip_html }}</span>
+                    {% if post.subtitle and post.subtitle != subject.name and post.subtitle != empty %}
+                      <span class="catalog-note-subtitle">{{ post.subtitle | strip_html }}</span>
+                    {% endif %}
+                  </span>
+                  <time class="catalog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                  <span class="catalog-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ol>
+        </section>
+      {% endif %}
+    {% endfor %}
   </div>
-</section>
-
-<nav class="catalog-chips" aria-label="按学科快速跳转">
-  {% for subject in site.data.note_subjects %}
-    {% assign subject_posts = site.tags[subject.tag] %}
-    {% if subject_posts.size > 0 %}
-      <a class="catalog-chip catalog-accent-{{ subject.accent }}" href="#{{ subject.slug }}">
-        <span class="catalog-chip-dot" aria-hidden="true"></span>
-        {{ subject.name }}
-        <span class="catalog-chip-count">{{ subject_posts.size }}</span>
-      </a>
-    {% endif %}
-  {% endfor %}
-</nav>
-
-<div class="catalog-sections">
-  {% for subject in site.data.note_subjects %}
-    {% assign subject_posts = site.tags[subject.tag] %}
-    {% if subject_posts.size > 0 %}
-      {% assign sorted_posts = subject_posts | sort: "order" %}
-      <section class="catalog-section catalog-accent-{{ subject.accent }}" id="{{ subject.slug }}" aria-labelledby="{{ subject.slug }}-title">
-        <header class="catalog-section-header">
-          <div>
-            <p class="catalog-kicker">{{ subject.group }}</p>
-            <h2 id="{{ subject.slug }}-title">{{ subject.name }}</h2>
-          </div>
-          <span class="catalog-count">{{ subject_posts.size }} 篇</span>
-        </header>
-        {% if subject.description %}
-          <p class="catalog-desc">{{ subject.description }}</p>
-        {% endif %}
-        <ol class="catalog-list" role="list">
-          {% for post in sorted_posts %}
-            <li class="catalog-item">
-              <a class="catalog-link" href="{{ post.url | relative_url }}">
-                <span class="catalog-number" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-                <span class="catalog-note-main">
-                  <span class="catalog-note-title">{{ post.title | strip_html }}</span>
-                  {% if post.subtitle and post.subtitle != subject.name and post.subtitle != empty %}
-                    <span class="catalog-note-subtitle">{{ post.subtitle | strip_html }}</span>
-                  {% endif %}
-                </span>
-                <time class="catalog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-                <span class="catalog-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          {% endfor %}
-        </ol>
-      </section>
-    {% endif %}
-  {% endfor %}
 </div>
