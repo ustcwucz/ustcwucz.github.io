@@ -319,15 +319,25 @@
 
 @media (min-width: 1200px) {
   .note-page-main {
-    max-width: 1140px;
+    max-width: none;
+    padding-left: 32px;
+    padding-right: 32px;
   }
 
   .note-page-layout.has-toc {
     display: grid;
-    grid-template-columns: 224px minmax(0, 730px);
+    grid-template-columns: 224px minmax(0, 1fr);
     align-items: start;
-    gap: 2.25rem;
-    max-width: 990px;
+    column-gap: clamp(3rem, 5vw, 5.5rem);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .note-page-layout.has-toc .note-page-article {
+    width: 100%;
+    max-width: 730px;
+    justify-self: center;
   }
 
   .post-toc {
