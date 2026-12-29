@@ -152,8 +152,10 @@
     layout.classList.add("has-toc");
 
     var desktop = window.matchMedia("(min-width: 1200px)");
+    var lastDesktop = desktop.matches;
 
     function applyViewportState() {
+      lastDesktop = desktop.matches;
       if (desktop.matches) {
         toc.classList.add("is-open");
         toggle.setAttribute("aria-expanded", "true");
@@ -162,6 +164,12 @@
         toc.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
         toggle.removeAttribute("tabindex");
+      }
+    }
+
+    function handleViewportResize() {
+      if (desktop.matches !== lastDesktop) {
+        applyViewportState();
       }
     }
 
@@ -223,7 +231,10 @@
     }
 
     window.addEventListener("scroll", requestActiveUpdate, { passive: true });
-    window.addEventListener("resize", requestActiveUpdate);
+    window.addEventListener("resize", function () {
+      handleViewportResize();
+      requestActiveUpdate();
+    });
     window.addEventListener("load", requestActiveUpdate);
     updateActive();
 
