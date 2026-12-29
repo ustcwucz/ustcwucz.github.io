@@ -1,0 +1,157 @@
+/* --- Homepage welcome section --- */
+
+.welcome-hero {
+  margin: 0.5rem 0 2.75rem;
+  padding: 2.75rem 2.5rem;
+  border: 1px solid rgba(0, 138, 255, 0.16);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(0, 138, 255, 0.16), transparent 38%),
+    linear-gradient(135deg, #f4f9ff 0%, #ffffff 58%, #f2fbf8 100%);
+  box-shadow: 0 10px 30px rgba(32, 65, 110, 0.08);
+}
+
+.welcome-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--link-col, #008aff);
+  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.welcome-hero h2 {
+  margin: 0 0 1rem;
+  color: var(--text-col, #404040);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  line-height: 1.25;
+}
+
+.welcome-lead {
+  max-width: 42rem;
+  margin: 0 0 1.35rem;
+  color: #4b5563;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.welcome-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.6rem;
+}
+
+.welcome-tag {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid rgba(0, 138, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(0, 138, 255, 0.09);
+  color: #235789;
+  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: 0.85rem;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.welcome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.62rem 1.15rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text-col, #404040);
+  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.welcome-btn:hover,
+.welcome-btn:focus {
+  border-color: rgba(0, 138, 255, 0.35);
+  background: #ffffff;
+  color: var(--hover-col, #0085a1);
+  box-shadow: 0 6px 16px rgba(0, 133, 161, 0.12);
+  text-decoration: none !important;
+  transform: translateY(-1px);
+}
+
+.welcome-btn-primary {
+  border-color: var(--link-col, #008aff);
+  background: var(--link-col, #008aff);
+  color: #ffffff !important;
+}
+
+.welcome-btn-primary:hover,
+.welcome-btn-primary:focus {
+  border-color: var(--hover-col, #0085a1);
+  background: var(--hover-col, #0085a1);
+  color: #ffffff !important;
+}
+
+.home-notes-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.07);
+  scroll-margin-top: 5rem;
+}
+
+.home-notes-eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--mid-col, #808080);
+  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.home-notes-heading h2 {
+  margin: 0;
+  font-size: 1.65rem;
+}
+
+.home-notes-link {
+  flex: none;
+  color: var(--link-col, #008aff);
+  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-notes-link:hover,
+.home-notes-link:focus {
+  color: var(--hover-col, #0085a1);
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .welcome-hero {
+    padding: 1.9rem 1.35rem;
+    border-radius: 16px;
+  }
+
+  .welcome-actions {
+    gap: 0.6rem;
+  }
+
+  .home-notes-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

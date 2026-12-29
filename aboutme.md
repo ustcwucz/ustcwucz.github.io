@@ -1,16 +1,18 @@
 ---
 layout: page
-title: About me
-subtitle: Why you'd want to go on a date with me
+title: 关于
+subtitle: 关于这个博客和它的作者
 ---
 
-My name is Inigo Montoya. I have the following qualities:
+你好，我是**汁汁**。欢迎来到我的博客！
 
-- I rock a great mustache
-- I'm extremely loyal to my family
+这里主要记录我在学习过程中的笔记和整理，包括：
 
-What else do you need?
+- **考研数学**：高等数学、线性代数、概率统计
+- **MSC-51 单片机**：嵌入式与硬件相关知识
+- 其他技术学习与实践记录
 
-### My story
+我希望把零散的知识整理成可以反复查阅、也希望能对他人有帮助的内容。
 
-To be honest, I'm having some trouble remembering right now, so why don't you just watch [my movie](https://en.wikipedia.org/wiki/The_Princess_Bride_%28film%29) and it will answer **all** your questions.
+- GitHub：[USTCWUCZ](https://github.com/USTCWUCZ)
+- 邮箱：[wucz@mail.ustc.edu.cn](mailto:wucz@mail.ustc.edu.cn)
