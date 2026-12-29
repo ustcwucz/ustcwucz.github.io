@@ -252,10 +252,6 @@
           window.location.hash = entry.heading.id;
         }
         setActive(entry);
-        if (!desktop.matches) {
-          toc.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
-        }
       });
     });
   }
