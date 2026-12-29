@@ -234,7 +234,6 @@ markdown: kramdown
 highlighter: rouge
 permalink: /:categories/:year/:month/:day/:title/
 # /:year-:month-:day-:title/
-paginate: 5
 
 kramdown:
   input: GFM
@@ -271,7 +270,6 @@ exclude:
   - docs/
 
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
 
 # Beautiful Jekyll / Dean Attali

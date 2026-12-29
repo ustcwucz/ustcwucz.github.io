@@ -125,20 +125,6 @@
   font-size: 1.65rem;
 }
 
-.home-notes-link {
-  flex: none;
-  color: var(--link-col, #008aff);
-  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.home-notes-link:hover,
-.home-notes-link:focus {
-  color: var(--hover-col, #0085a1);
-  text-decoration: underline;
-}
 
 @media (max-width: 767px) {
   .welcome-hero {

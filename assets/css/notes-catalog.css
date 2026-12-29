@@ -265,17 +265,6 @@
   transform: translateX(3px);
 }
 
-.home-notes-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.35rem 1.1rem;
-}
-
-.home-notes-link-muted {
-  color: var(--mid-col, #808080);
-}
 
 @media (max-width: 767px) {
   .catalog-hero {
