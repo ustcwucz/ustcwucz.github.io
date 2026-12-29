@@ -388,3 +388,114 @@
     transition: none;
   }
 }
+
+/* Obsidian-style callouts rendered by assets/js/post-callouts.js */
+.blog-post blockquote.callout {
+  --callout-rgb: 68, 138, 255;
+  color: inherit;
+  font-style: normal;
+  font-size: inherit;
+  line-height: 1.75;
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.05rem;
+  background: rgba(var(--callout-rgb), 0.1);
+  border-left: 4px solid rgb(var(--callout-rgb));
+  border-radius: 0.4rem;
+  quotes: none;
+}
+
+.blog-post blockquote.callout::before,
+.blog-post blockquote.callout::after {
+  content: none;
+}
+
+.blog-post blockquote.callout-note {
+  --callout-rgb: 68, 138, 255;
+}
+
+.blog-post blockquote.callout-tip {
+  --callout-rgb: 0, 191, 165;
+}
+
+.blog-post blockquote.callout-warning {
+  --callout-rgb: 255, 145, 0;
+}
+
+.blog-post blockquote.callout-important {
+  --callout-rgb: 168, 130, 255;
+}
+
+.blog-post blockquote.callout-info,
+.blog-post blockquote.callout-todo {
+  --callout-rgb: 0, 184, 212;
+}
+
+.blog-post blockquote.callout-success {
+  --callout-rgb: 8, 185, 100;
+}
+
+.blog-post blockquote.callout-question {
+  --callout-rgb: 236, 185, 64;
+}
+
+.blog-post blockquote.callout-danger,
+.blog-post blockquote.callout-failure,
+.blog-post blockquote.callout-bug {
+  --callout-rgb: 233, 49, 69;
+}
+
+.blog-post blockquote.callout-example {
+  --callout-rgb: 144, 101, 255;
+}
+
+.blog-post blockquote.callout-quote,
+.blog-post blockquote.callout-cite {
+  --callout-rgb: 158, 158, 158;
+}
+
+.blog-post blockquote.callout .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.35rem;
+  color: rgb(var(--callout-rgb));
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.blog-post blockquote.callout .callout-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 1.08rem;
+  height: 1.08rem;
+}
+
+.blog-post blockquote.callout .callout-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.blog-post blockquote.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.blog-post blockquote.callout > p:first-of-type,
+.blog-post blockquote.callout > ul:first-of-type,
+.blog-post blockquote.callout > ol:first-of-type {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  .blog-post blockquote.callout {
+    padding: 0.8rem 0.85rem;
+  }
+}
