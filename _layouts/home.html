@@ -2,17 +2,8 @@
 layout: page
 ---
 
-{% comment %}首页依次展示最新三篇笔记、最喜爱的两篇笔记和欢迎区；完整归档见笔记目录页。{% endcomment %}
-{% assign latest_posts = site.posts | slice: 0, 3 %}
-
-<div class="home-notes-heading" id="notes">
-  <div>
-    <p class="home-notes-eyebrow">Latest Notes</p>
-    <h2>最新笔记</h2>
-  </div>
-</div>
-
-{% include home-post-list.html posts=latest_posts %}
+{% comment %}首页依次展示欢迎区、最喜爱的两篇笔记和最新三篇笔记；完整归档见笔记目录页。{% endcomment %}
+{{ content }}
 
 {% comment %}从 MCS-51 单片机笔记中选取 order 为 03 和 04 的两篇，并按章节顺序展示。{% endcomment %}
 {% assign mcs_posts = site.posts | where: "subtitle", "MCS-51 单片机" | sort: "order" %}
@@ -36,4 +27,13 @@ layout: page
 {% include home-post-list.html posts=favorite_posts %}
 {% endif %}
 
-{{ content }}
+{% assign latest_posts = site.posts | slice: 0, 3 %}
+
+<div class="home-notes-heading home-latest-heading" id="notes">
+  <div>
+    <p class="home-notes-eyebrow">Latest Notes</p>
+    <h2>最新笔记</h2>
+  </div>
+</div>
+
+{% include home-post-list.html posts=latest_posts %}

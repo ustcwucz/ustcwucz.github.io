@@ -1,7 +1,7 @@
 /* --- Homepage welcome section --- */
 
 .welcome-hero {
-  margin: 2.5rem 0 1rem;
+  margin: 0.5rem 0 2.75rem;
   padding: 2.75rem 2.5rem;
   border: 1px solid rgba(0, 138, 255, 0.16);
   border-radius: 18px;
@@ -140,6 +140,10 @@
   font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
   font-size: 0.88rem;
   white-space: nowrap;
+}
+
+.home-latest-heading {
+  margin-top: 2rem;
 }
 
 
