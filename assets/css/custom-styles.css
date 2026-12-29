@@ -114,7 +114,7 @@
   margin: 0 0 0.25rem;
   color: var(--mid-col, #808080);
   font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -122,7 +122,20 @@
 
 .home-notes-heading h2 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: clamp(2.4rem, 4.5vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.home-notes-heading + .posts-list .post-preview .post-title {
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+@media (min-width: 768px) {
+  .home-notes-heading + .posts-list .post-preview .post-title {
+    font-size: 2rem;
+  }
 }
 
 .home-favorites-heading {
@@ -134,16 +147,13 @@
   color: #b7791f;
 }
 
-.home-favorites-hint {
-  margin: 0;
-  color: var(--mid-col, #808080);
-  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
-  font-size: 0.88rem;
-  white-space: nowrap;
-}
-
 .home-latest-heading {
   margin-top: 2rem;
+  border-bottom-color: rgba(0, 138, 255, 0.18);
+}
+
+.home-latest-heading .home-notes-eyebrow {
+  color: var(--link-col, #008aff);
 }
 
 

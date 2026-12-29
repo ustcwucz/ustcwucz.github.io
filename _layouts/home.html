@@ -2,7 +2,7 @@
 layout: page
 ---
 
-{% comment %}首页依次展示欢迎区、最喜爱的两篇笔记和最新三篇笔记；完整归档见笔记目录页。{% endcomment %}
+{% comment %}首页依次展示欢迎区、我的最爱和最新三篇笔记；完整归档见笔记目录页。{% endcomment %}
 {{ content }}
 
 {% comment %}从 MCS-51 单片机笔记中选取 order 为 03 和 04 的两篇，并按章节顺序展示。{% endcomment %}
@@ -19,9 +19,8 @@ layout: page
 <div class="home-notes-heading home-favorites-heading" id="favorites">
   <div>
     <p class="home-notes-eyebrow">My Favorites</p>
-    <h2>我最喜爱的两篇</h2>
+    <h2>我的最爱</h2>
   </div>
-  <p class="home-favorites-hint">MCS-51 单片机 · 03 / 04</p>
 </div>
 
 {% include home-post-list.html posts=favorite_posts %}
