@@ -4,10 +4,23 @@ layout: base
 
 {% include header.html type="post" %}
 
-<main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
+<main class="{% if page.full-width %} container-fluid {% else %} container-md note-page-main {% endif %}">
   <div class="row">
-    <div class="{% if page.full-width %} col {% else %} col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 {% endif %}">
+    <div class="{% if page.full-width %} col {% else %} col-12 note-page-col {% endif %}">
+      <div class="note-page-layout" id="note-page-layout">
+        {% unless page.full-width %}
+        <aside class="post-toc" id="post-toc" aria-label="章节大纲" hidden>
+          <button class="post-toc-toggle" id="post-toc-toggle" type="button" aria-expanded="false" aria-controls="post-toc-nav">
+            <span class="post-toc-eyebrow">ON THIS PAGE</span>
+            <span class="post-toc-title">章节大纲</span>
+          </button>
+          <nav class="post-toc-nav" id="post-toc-nav" aria-label="本页章节">
+            <ol class="post-toc-list" id="post-toc-list"></ol>
+          </nav>
+        </aside>
+        {% endunless %}
 
+        <div class="note-page-article">
       {% if page.gh-repo %}
         {% assign gh_split =  page.gh-repo | split:'/'  %}
         {% assign gh_user =  gh_split[0]  %}
@@ -83,6 +96,8 @@ layout: base
         {% endif %}
       </ul>
       {% include comments.html %}
+        </div>
+      </div>
     </div>
   </div>
 </main>

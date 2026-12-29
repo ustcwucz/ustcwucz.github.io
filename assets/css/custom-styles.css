@@ -141,3 +141,230 @@
     align-items: flex-start;
   }
 }
+
+/* --- Note page: sticky chapter outline --- */
+.note-page-col {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.note-page-layout {
+  width: 100%;
+  max-width: 730px;
+  margin: 0 auto;
+}
+
+.note-page-article {
+  min-width: 0;
+}
+
+.blog-post h2,
+.blog-post h3 {
+  scroll-margin-top: 7.5rem;
+}
+
+.post-toc {
+  margin: 0 0 1.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 138, 255, 0.16);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+  box-shadow: 0 6px 20px rgba(32, 65, 110, 0.06);
+  font-family: var(--header-font, "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+}
+
+.post-toc[hidden] {
+  display: none !important;
+}
+
+.post-toc-toggle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.95rem 2.6rem 0.8rem 1.05rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.post-toc.is-open .post-toc-toggle {
+  border-bottom-color: rgba(0, 138, 255, 0.1);
+}
+
+.post-toc-toggle::after {
+  content: "▾";
+  position: absolute;
+  top: 50%;
+  right: 1.05rem;
+  color: var(--link-col, #008aff);
+  font-size: 0.95rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: transform 0.18s ease;
+}
+
+.post-toc.is-open .post-toc-toggle::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.post-toc-toggle:focus-visible {
+  outline: 2px solid var(--link-col, #008aff);
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.post-toc-eyebrow {
+  color: var(--link-col, #008aff);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.post-toc-title {
+  color: var(--text-col, #404040);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.post-toc-nav {
+  display: none;
+  max-height: 42vh;
+  padding: 0.55rem 0.55rem 0.75rem;
+  overflow-y: auto;
+  scrollbar-color: rgba(0, 138, 255, 0.25) transparent;
+  scrollbar-width: thin;
+}
+
+.post-toc.is-open .post-toc-nav {
+  display: block;
+}
+
+.post-toc-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.post-toc-nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(0, 138, 255, 0.22);
+}
+
+.post-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-toc-sublist {
+  margin: 0.1rem 0 0.3rem 0.7rem;
+  padding-left: 0.55rem;
+  border-left: 1px solid rgba(0, 138, 255, 0.14);
+}
+
+.post-toc-item {
+  margin: 0;
+}
+
+.post-toc-link {
+  display: block;
+  padding: 0.38rem 0.6rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 8px 8px 0;
+  color: #556273;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: none !important;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.post-toc-link:hover,
+.post-toc-link:focus {
+  color: var(--link-col, #008aff);
+  background: rgba(0, 138, 255, 0.06);
+  outline: none;
+  text-decoration: none !important;
+}
+
+.post-toc-link:focus-visible {
+  outline: 2px solid var(--link-col, #008aff);
+  outline-offset: -2px;
+}
+
+.post-toc-link.is-active {
+  border-left-color: var(--link-col, #008aff);
+  background: rgba(0, 138, 255, 0.1);
+  color: var(--link-col, #008aff);
+  font-weight: 600;
+}
+
+.post-toc-item.level-3 > .post-toc-link {
+  padding-left: 0.55rem;
+  color: #6b7280;
+  font-size: 0.81rem;
+}
+
+.post-toc-item.level-3 > .post-toc-link.is-active {
+  color: var(--link-col, #008aff);
+}
+
+@media (min-width: 1200px) {
+  .note-page-main {
+    max-width: 1140px;
+  }
+
+  .note-page-layout.has-toc {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 730px);
+    align-items: start;
+    gap: 2.25rem;
+    max-width: 990px;
+  }
+
+  .post-toc {
+    position: sticky;
+    top: 7.25rem;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 8.75rem);
+    margin: 0;
+  }
+
+  .post-toc-toggle {
+    flex: 0 0 auto;
+    padding-right: 1.05rem;
+    pointer-events: none;
+  }
+
+  .post-toc-toggle::after {
+    display: none;
+  }
+
+  .post-toc-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    padding-top: 0.45rem;
+    overflow-y: auto;
+  }
+
+  .post-toc.is-open .post-toc-nav {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-toc-toggle::after,
+  .post-toc-link {
+    transition: none;
+  }
+}
