@@ -21,6 +21,7 @@ author: 汁汁
 
 navbar-links:
   首页: /
+  目录: notes
   标签: tags
   关于: aboutme
 
@@ -129,6 +130,7 @@ footer-hover-col: "#0085A1"
 site-css:
   - "/assets/css/custom-styles.css"
 
+  - "/assets/css/notes-catalog.css"
 # If you have common JavaScript files that should be included in every page, list them here
 #site-js:
 #  - "/assets/js/custom-script.js"
