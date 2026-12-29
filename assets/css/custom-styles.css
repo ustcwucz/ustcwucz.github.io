@@ -340,6 +340,16 @@
     justify-self: center;
   }
 
+  .note-page-layout.has-toc .note-page-article table {
+    font-size: 0.9em;
+  }
+
+  .note-page-layout.has-toc .note-page-article table th,
+  .note-page-layout.has-toc .note-page-article table td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
   .post-toc {
     position: sticky;
     top: 7.25rem;
